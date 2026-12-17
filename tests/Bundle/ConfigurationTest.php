@@ -100,4 +100,41 @@ class ConfigurationTest extends TestCase
             'indexes' => [],
         ], (new Processor())->process($treeBuilder->buildTree(), [$config]));
     }
+
+    public function test_curl_options()
+    {
+        $config = [
+            'elasticsearch' => [
+                'hosts' => ['localhost:9200'],
+                'connectionParams' => [
+                    'client' => [
+                        'curl' => [
+                            CURLOPT_SSL_VERIFYPEER => false,
+                            'CURLOPT_SSH_COMPRESSION' => true,
+                            'IpResolve' => 'IpResolve_V4',
+                        ],
+                    ],
+                ],
+            ],
+        ];
+
+        $configuration = new Configuration();
+        $treeBuilder = $configuration->getConfigTreeBuilder();
+
+        $this->assertEquals([
+            'elasticsearch' => [
+                'hosts' => ['localhost:9200'],
+                'connectionParams' => [
+                    'client' => [
+                        'curl' => [
+                            CURLOPT_SSL_VERIFYPEER => false,
+                            CURLOPT_SSH_COMPRESSION => true,
+                            CURLOPT_IPRESOLVE => CURL_IPRESOLVE_V4,
+                        ],
+                    ],
+                ],
+            ],
+            'indexes' => [],
+        ], (new Processor())->process($treeBuilder->buildTree(), [$config]));
+    }
 }
