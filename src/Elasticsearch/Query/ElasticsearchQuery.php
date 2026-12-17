@@ -237,6 +237,7 @@ class ElasticsearchQuery implements QueryInterface, Orderable, Limitable, Counta
      */
     public function whereNull($column, string $type = BooleanQuery::COMPOSITE_AND)
     {
+        /** @psalm-suppress TypeDoesNotContainType */
         if (!is_string($column)) {
             throw new InvalidArgumentException('Field name must be a string');
         }
@@ -249,6 +250,7 @@ class ElasticsearchQuery implements QueryInterface, Orderable, Limitable, Counta
      */
     public function whereNotNull($column, string $type = BooleanQuery::COMPOSITE_AND)
     {
+        /** @psalm-suppress TypeDoesNotContainType */
         if (!is_string($column)) {
             throw new InvalidArgumentException('Field name must be a string');
         }
